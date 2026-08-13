@@ -1,0 +1,22 @@
+version: '3.9'
+
+services:
+  goflow:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      GOFLOW_SECRET: "super-secret-key"
+    command: ["-server", "-port", "8080"]
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"

@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'goflow'
+    static_configs:
+      - targets: ['goflow:8080']

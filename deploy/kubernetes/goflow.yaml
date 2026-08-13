@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goflow
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: goflow
+  template:
+    metadata:
+      labels:
+        app: goflow
+    spec:
+      containers:
+        - name: goflow
+          image: goflow:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: GOFLOW_SECRET
+              value: "super-secret-key"
+          command: ["/app/goflow", "-server", "-port", "8080"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: goflow
+spec:
+  selector:
+    app: goflow
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: LoadBalancer
